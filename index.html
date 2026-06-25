@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calcify – Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="bg-blob blob1"></div>
+  <div class="bg-blob blob2"></div>
+  <div class="bg-blob blob3"></div>
+
+  <div class="wrapper">
+    <header class="brand">
+      <span class="brand-dot"></span>
+      Calcify
+    </header>
+
+    <div class="calc">
+
+      <div class="display">
+        <div class="display-history" id="history-tape"></div>
+        <div class="display-expr" id="expr-line"></div>
+        <div class="display-main" id="main-display">0</div>
+      </div>
+
+      <div class="mode-row">
+        <button class="mode-btn active" id="mode-basic" onclick="setMode('basic')">Basic</button>
+        <button class="mode-btn" id="mode-sci" onclick="setMode('sci')">Scientific</button>
+      </div>
+
+      <div class="sci-row" id="sci-row">
+        <button class="btn btn-sci" onclick="pressSci('sin')">sin</button>
+        <button class="btn btn-sci" onclick="pressSci('cos')">cos</button>
+        <button class="btn btn-sci" onclick="pressSci('tan')">tan</button>
+        <button class="btn btn-sci" onclick="pressSci('log')">log</button>
+        <button class="btn btn-sci" onclick="pressSci('sqrt')">√</button>
+        <button class="btn btn-sci" onclick="pressSci('sq')">x²</button>
+        <button class="btn btn-sci" onclick="pressNum('π')">π</button>
+        <button class="btn btn-sci" onclick="pressSci('inv')">1/x</button>
+      </div>
+
+      <div class="btn-grid">
+        <button class="btn btn-util" onclick="pressClear()">AC</button>
+        <button class="btn btn-util" onclick="pressSign()">+/−</button>
+        <button class="btn btn-util" onclick="pressPercent()">%</button>
+        <button class="btn btn-op"   onclick="pressOp('÷')">÷</button>
+
+        <button class="btn btn-num" onclick="pressNum('7')">7</button>
+        <button class="btn btn-num" onclick="pressNum('8')">8</button>
+        <button class="btn btn-num" onclick="pressNum('9')">9</button>
+        <button class="btn btn-op"  onclick="pressOp('×')">×</button>
+
+        <button class="btn btn-num" onclick="pressNum('4')">4</button>
+        <button class="btn btn-num" onclick="pressNum('5')">5</button>
+        <button class="btn btn-num" onclick="pressNum('6')">6</button>
+        <button class="btn btn-op"  onclick="pressOp('−')">−</button>
+
+        <button class="btn btn-num" onclick="pressNum('1')">1</button>
+        <button class="btn btn-num" onclick="pressNum('2')">2</button>
+        <button class="btn btn-num" onclick="pressNum('3')">3</button>
+        <button class="btn btn-op"  onclick="pressOp('+')">+</button>
+
+        <button class="btn btn-num btn-zero" onclick="pressNum('0')">0</button>
+        <button class="btn btn-num"          onclick="pressDot()">.</button>
+        <button class="btn btn-eq"           onclick="doCalc(false)">=</button>
+      </div>
+
+      <button class="btn-backspace" onclick="pressBack()">⌫</button>
+    </div>
+
+    <div class="history-panel">
+      <div class="history-header">
+        <span>History</span>
+        <button class="clear-hist" onclick="clearHistory()">Clear</button>
+      </div>
+      <div class="history-list" id="history-list">
+        <div class="hist-empty">No calculations yet</div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
